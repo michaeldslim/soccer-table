@@ -1,6 +1,6 @@
 {
   "name": "soccer-table",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "index.ts",
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -29,7 +29,11 @@
     "prebuild:android": "expo prebuild --platform android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "export": "expo export --output-dir dist"
+    "export": "expo export --output-dir dist",
+    "eas:preview:android": "eas build --profile preview --platform android",
+    "eas:preview:ios": "eas build --profile preview --platform ios",
+    "eas:production": "eas build --profile production --platform all",
+    "eas:submit": "eas submit --profile production"
   },
   "private": true
 }

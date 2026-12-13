@@ -1,6 +1,6 @@
 # Soccer Table
 
-React Native (Expo) 앱으로 EPL, Championship, K League 1/2 순위표와 오늘/다음 경기 정보를 보여줍니다.
+React Native (Expo) 앱으로 EPL, K 리그 1 순위표와 경기 일정·결과를 보여줍니다.
 
 ## 구조
 
@@ -18,7 +18,7 @@ src/       # 앱 소스 (API, 화면, 컴포넌트)
 - 무료 키 없이도 하루 25회(IP 기준) 호출 가능 → **429 시** `.env`에 키 설정 권장
 - 무료 키 발급 시 이메일당 하루 200회
 - 앱은 리그당 20분 캐시 + 탭 포커스 시에만 로드해 호출 수를 줄입니다
-- EPL (`premier`), Championship (`cha`), K League 1/2 (`korea1`, `korea2`) 모두 지원
+- EPL (`premier`), K League 1 (`korea1`) 지원
 
 `.env`에 키를 넣습니다 (`app.config.ts`가 빌드 시 `extra`로 주입):
 
@@ -59,6 +59,48 @@ npx expo export --output-dir dist
 - 상단 탭: EPL · K 리그 1 (칩 스타일)
 - 리그 순위표 (승점, 득실차)
 - 오늘 경기가 있으면 결과/예정 시간 표시, 없으면 다음 경기 안내
+
+## EAS Build (클라우드 빌드)
+
+Expo 프로젝트: `@mike008/soccer-table` (`app.config.ts`의 `extra.eas.projectId`).
+
+```bash
+npm install -g eas-cli@latest   # 전역 `eas`가 18.x면 env:set 등이 없을 수 있음
+eas login
+```
+
+또는 최신 CLI만 쓰려면: `npx eas-cli@latest build` (아래 `eas` 대신 동일하게 붙이기).
+
+### API 키 (빌드 시 필수)
+
+로컬 `.env`는 EAS에 업로드되지 않습니다. 프로젝트 환경 변수로 등록하세요 (`--environment`는 콤마 한 덩어리가 아니라 플래그를 여러 번):
+
+```bash
+eas env:create \
+  --name EXPO_PUBLIC_FOOTBALL_CHARTS_API_KEY \
+  --value "fc_여기에_키" \
+  --environment preview \
+  --environment production \
+  --visibility plaintext
+```
+
+환경마다 한 번씩 등록해도 됩니다: `eas env:create preview --name ... --value ... --visibility plaintext`
+
+### 빌드 프로필
+
+| 프로필 | 용도 |
+|--------|------|
+| `preview` | 내부 배포 (Android APK, iOS 기기 설치) |
+| `production` | 스토어 제출용 (Android AAB, `versionCode` 자동 증가) |
+
+```bash
+npm run eas:preview:android    # 테스터용 APK
+npm run eas:preview:ios
+npm run eas:production         # 스토어용
+npm run eas:submit             # 빌드 후 스토어 제출
+```
+
+`android/` 폴더가 저장소에 있으므로, 아이콘·권한 등 네이티브 설정을 바꾼 뒤에는 `npm run prebuild:android`로 동기화한 다음 커밋하세요. iOS는 `ios/`가 없어 EAS가 클라우드에서 prebuild합니다.
 
 ## 참고
 

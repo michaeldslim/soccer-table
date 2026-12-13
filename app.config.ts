@@ -3,10 +3,11 @@ import 'dotenv/config';
 export default {
   name: 'Soccer Table',
   slug: 'soccer-table',
-  version: '1.0.0',
+  version: '1.0.1',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'dark',
+  scheme: 'soccertable',
   splash: {
     image: './assets/splash-icon.png',
     resizeMode: 'contain',
@@ -14,6 +15,8 @@ export default {
   },
   ios: {
     supportsTablet: true,
+    bundleIdentifier: 'com.mike008.soccertable',
+    buildNumber: '1',
   },
   android: {
     adaptiveIcon: {
@@ -22,6 +25,7 @@ export default {
     },
     predictiveBackGestureEnabled: false,
     package: 'com.mike008.soccertable',
+    versionCode: 1,
   },
   web: {
     favicon: './assets/favicon.png',
@@ -29,5 +33,13 @@ export default {
   plugins: ['expo-image'],
   extra: {
     footballChartsApiKey: process.env.EXPO_PUBLIC_FOOTBALL_CHARTS_API_KEY ?? '',
+    eas: {
+      projectId: '12d387d2-7c78-4866-acb6-fccdf9a4bfd6',
+    },
   },
+  "updates": {
+      "url": "https://u.expo.dev/12d387d2-7c78-4866-acb6-fccdf9a4bfd6"
+    },
+  "runtimeVersion": "1.0.1",
+  owner: 'mike008'
 };
