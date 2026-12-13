@@ -5,7 +5,8 @@ node_modules/
 
 # Expo
 .expo/
-dist/
+dist/*
+!dist/.gitkeep
 web-build/
 expo-env.d.ts
 
@@ -31,6 +32,7 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
 
 # typescript
@@ -38,4 +40,3 @@ yarn-error.*
 
 # generated native folders
 /ios
-/android
