@@ -1,3 +1,4 @@
 <resources>
   <string name="app_name">Soccer Table</string>
+  <string name="expo_runtime_version" translatable="false">1.0.1</string>
 </resources>
